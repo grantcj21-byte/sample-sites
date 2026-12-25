@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js")</script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231d2a44'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23f4efe4'%3EC%3C/text%3E%3C/svg%3E">
+<title>Craig's Auto Repair, Mission Hills (free sample, not the official site)</title>
+<meta name="description" content="Free sample website made for Craig's Auto Repair, Mission Hills. Not their official website.">
+<meta name="theme-color" content="#1d2a44">
+<style>
+@font-face{font-family:"Big Shoulders";font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-800.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders";font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-700.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
+:root{--navy:#1d2a44;--navy2:#2a3a5c;--paper:#f4efe4;--paper2:#ebe3d2;--red:#a8231b;--red-d:#8c1c15;--ink:#1b1d22;--grey:#5a5a5a;--line:#d6ccb7;--focus:#a8231b;--ease:cubic-bezier(.22,1,.36,1);--wrap:1160px}
+/* shared motion + basics (same system as Bryan's / Homesteader) */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+.js{scroll-behavior:auto}
+body{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .ld{animation:rise 1s var(--ease) both;animation-delay:var(--ld,0s)}
+.js .ld-top{animation:mDown .9s .05s var(--ease) both}
+.js .ld-bar{animation:mUp .9s .8s var(--ease) both}
+.js .ld-img{animation:settle 1.6s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes mDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes mUp{from{opacity:0;transform:translateY(120%)}to{opacity:1;transform:none}}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+.lift{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+@media(hover:hover){.lift:hover{transform:translateY(-4px)}}
+.lift:active{transform:scale(.98)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background-color .3s var(--ease)}
+.btn svg{width:20px;height:20px;flex:none}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.btn:active{transform:scale(.97)}
+.callbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:flex;gap:8px;padding:8px;border-radius:999px}
+.callbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.callbar svg{width:18px;height:18px}
+@media(min-width:900px){.callbar{display:none}}
+body{padding-bottom:84px}@media(min-width:900px){body{padding-bottom:0}}
+.ex{position:absolute;top:12px;right:12px;font:500 12px/1 "Inter",sans-serif;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;z-index:2}
+.credits{font-size:13px;line-height:1.6;max-width:75em}
+.notice{font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* review fixes 12-24 (same as Bryan's / Homesteader) */
+.sample{height:30px;display:flex;align-items:center;justify-content:center;padding:0 12px;background:#111;color:rgba(255,255,255,.86);font:400 13px/1 "Inter",sans-serif;white-space:nowrap;position:relative;z-index:41}
+.sample b{color:#fff;font-weight:600;margin-right:6px}
+[tabindex="-1"]:focus{outline:0}
+.callbar{transition:transform .45s var(--ease),opacity .3s var(--ease),visibility .45s}
+.callbar.off{transform:translateY(140%);opacity:0;visibility:hidden}
+footer a{display:inline-block;padding:8px 0}
+@media(prefers-reduced-motion:reduce){.callbar,.callbar.off{transition:none}}
+
+body{font:400 17px/1.6 "Inter",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:"Big Shoulders","Arial Narrow",sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(40px,6vw,64px);color:var(--navy)}
+h3{font-size:26px;color:var(--navy)}
+p{margin:0 0 1em}
+.kick{font:600 13px/1 "Inter",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+.check{height:14px}
+.check{background:linear-gradient(var(--paper),var(--paper)) 0 0/0 0 no-repeat,repeating-linear-gradient(90deg,var(--navy) 0 14px,transparent 14px 28px) 0 0/100% 7px repeat-x,repeating-linear-gradient(90deg,transparent 0 14px,var(--navy) 14px 28px) 0 7px/100% 7px repeat-x}
+/* top */
+header.top{background:var(--navy);color:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font:800 24px/1 "Big Shoulders",sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none}
+.brand small{display:block;font:600 12px/1.2 "Inter",sans-serif;letter-spacing:.14em;color:#c9cfdc;margin-top:4px}
+.top nav{display:none;gap:26px}
+.top nav a{text-decoration:none;font-size:15px;color:#dfe3ec;padding:8px 0}
+@media(hover:hover){.top nav a:hover{color:#fff}}
+.top .tel{font-weight:600;text-decoration:none;white-space:nowrap;padding:10px 0}
+@media(min-width:900px){.top nav{display:flex}}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{display:grid;gap:34px;padding-block:44px 52px}
+.badge{width:132px;height:132px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 6px var(--paper),0 0 0 9px var(--red);transform:rotate(-8deg)}
+.badge span{font:700 15px/1 "Inter",sans-serif;letter-spacing:.18em;text-transform:uppercase;display:block}
+.badge b{font:800 48px/.9 "Big Shoulders",sans-serif;display:block;margin-top:4px}
+.hero h1{font-size:clamp(54px,11vw,118px);color:var(--navy)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:clamp(18px,2.2vw,21px);max-width:34em;color:#33363d;margin:18px 0 26px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-red{background:var(--red);color:#fff}
+@media(hover:hover){.btn-red:hover{background:var(--red-d)}}
+.btn-line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.hours{background:#fff;border:2px solid var(--navy);border-radius:4px;padding:22px 22px 18px;max-width:420px;position:relative}
+.hours::before{content:"";position:absolute;inset:6px;border:1px dashed var(--line);pointer-events:none}
+.hours h2{font-size:28px;margin-bottom:10px}
+.hours dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 12px}
+.hours dt{font-weight:600}
+.hours dd{margin:0}
+.now{display:inline-block;font:600 14px/1 "Inter",sans-serif;padding:8px 12px;border-radius:999px;background:var(--paper2)}
+.now.open{background:#dff0e3;color:#15532a}
+.now.closed{background:#f6dfdc;color:#7d1a13}
+.hours .small{font-size:14px;color:var(--grey);margin:12px 0 0}
+@media(min-width:960px){.hero .wrap{grid-template-columns:1.4fr .9fr;align-items:center;padding-block:70px 80px}.hero .side{display:grid;gap:26px;justify-items:end}}
+@media(min-width:960px) and (max-height:780px){.hero .wrap{padding-block:30px 40px}.hero h1{font-size:clamp(54px,min(8vw,13vh),118px)}.lead{margin:12px 0 18px}.badge{width:108px;height:108px}.badge b{font-size:40px}}
+/* services */
+.sec{padding-block:64px}
+.services{background:#fff;border-block:1px solid var(--line)}
+.svc{display:grid;gap:28px;margin-top:30px}
+.svc ul{list-style:none;margin:0;padding:0;columns:1}
+.svc li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative;break-inside:avoid}
+.svc li::before{content:"";position:absolute;left:4px;top:21px;width:12px;height:6px;border-left:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(-45deg)}
+@media(min-width:700px){.svc ul{columns:2;column-gap:40px}}
+@media(min-width:1000px){.svc ul{columns:3}}
+.makes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.makes span{font-size:15px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.cert{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cert div{background:var(--navy);color:#fff;padding:14px 18px;border-radius:4px;font-weight:600;font-size:15px}
+/* volvo */
+.volvo .wrap{display:grid;gap:30px;align-items:center}
+.pic{position:relative;border-radius:4px;overflow:hidden;border:2px solid var(--navy);aspect-ratio:3/2;background:#ccc}
+.pic img{width:100%;height:100%;object-fit:cover}
+@media(min-width:900px){.volvo .wrap{grid-template-columns:1fr 1fr}}
+/* owners */
+.owners{background:var(--navy);color:#e9ecf3}
+.owners h2,.owners h3{color:#fff}
+.owners .kick{color:#ffb4ab}
+.ppl{display:grid;gap:22px;margin-top:30px}
+.ppl article{background:var(--navy2);border-radius:4px;padding:26px;border-top:5px solid var(--red)}
+.ppl h3{font-size:34px;margin-bottom:4px}
+.ppl .role{font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#c9cfdc;margin-bottom:14px}
+@media(min-width:900px){.ppl{grid-template-columns:1fr 1fr}}
+/* money */
+.money .box{background:#fff;border:2px solid var(--navy);border-radius:4px;padding:28px;display:grid;gap:14px}
+@media(min-width:900px){.money .box{grid-template-columns:1fr auto;align-items:center}}
+/* find */
+.find .wrap{display:grid;gap:30px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:800 20px/1 "Big Shoulders",sans-serif}
+.contact{background:#fff;border:2px solid var(--navy);border-radius:4px;padding:26px}
+.contact p{margin:0 0 10px}
+.contact a{font-weight:600}
+.big-call{margin-top:10px}
+@media(min-width:900px){.find .wrap{grid-template-columns:1.2fr 1fr}}
+footer{background:var(--ink);color:#c8c8c8;padding:36px 0 30px}
+footer .notice{color:#fff;margin:0 0 10px}
+footer .credits{color:#a9a9a9}
+.callbar{background:var(--navy);box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.callbar a{color:#fff}
+.callbar a.c1{background:var(--red)}
+.callbar a.c2{background:var(--navy2)}
+</style>
+</head>
+<body>
+<div class="sample"><b>Free sample</b> · Not the official website</div>
+<header class="top ld-top">
+ <div class="wrap">
+  <a class="brand" href="#top">Craig's Auto Repair<small>Mission Hills · since 1979</small></a>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#volvo">Volvo</a><a href="#owners">Owners</a><a href="#find">Find us</a></nav>
+  <a class="tel" href="tel:+18188983292">818-898-3292</a>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="kick ld" style="--ld:.1s">Family owned · father and son</p>
+   <h1 class="ld" style="--ld:.2s">Fixing Valley cars <em>since 1979.</em></h1>
+   <p class="lead ld" style="--ld:.35s">Import and domestic cars, local business fleets, smog checks and everything in between. ASE certified and smog check certified technicians, right off Sepulveda in Mission Hills.</p>
+   <div class="hero-cta ld" style="--ld:.5s">
+    <a class="btn btn-red" href="tel:+18188983292"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call 818-898-3292</a>
+    <a class="btn btn-line" href="#find">Directions</a>
+   </div>
+  </div>
+  <div class="side">
+   <div class="badge ld" style="--ld:.45s" aria-hidden="true"><div><span>Since</span><b>1979</b></div></div>
+   <div class="hours ld" style="--ld:.6s">
+    <h2>Shop hours</h2>
+    <dl><dt>Mon–Fri</dt><dd>7:30 am – 5:30 pm</dd><dt>Saturday</dt><dd>8:00 am – 1:00 pm</dd></dl>
+    <span class="now" id="now">Hours</span>
+    <p class="small">Hours as listed on the shop's current site.</p>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="check" aria-hidden="true"></div>
+<section class="sec services" id="services">
+ <div class="wrap">
+  <p class="kick rv">What we fix</p>
+  <h2 class="rv">All general repair and service</h2>
+  <div class="svc">
+   <ul class="rv">
+    <li>Check engine light diagnosis and repair</li><li>Brake repairs</li><li>Radiators, water pumps and thermostats</li><li>Tune ups and spark plugs</li><li>Engine work and replacements</li><li>Transmission repairs and replacement</li><li>Smog checks</li><li>Smog check failure repairs</li><li>Timing belt replacement</li><li>Manufacturer recommended services</li><li>Oil change</li><li>Tire replacement</li><li>Air conditioning repairs</li><li>Belts and hoses</li><li>Starters and alternators</li><li>All electrical diagnosis and repair</li><li>Clutch replacement</li><li>Fuel injector service and repair</li><li>Exhaust repairs</li><li>Fluid and oil replacement and flushes</li>
+   </ul>
+  </div>
+  <h3 class="rv" style="margin-top:44px">Makes we repair</h3>
+  <div class="makes rv"><span>Acura</span><span>Audi</span><span>BMW</span><span>Buick</span><span>Cadillac</span><span>Chevrolet</span><span>Chrysler</span><span>Dodge</span><span>Ford</span><span>Honda</span><span>Hyundai</span><span>Land Rover</span><span>Lexus</span><span>Lincoln</span><span>Mercedes</span><span>Mercury</span><span>Nissan</span><span>Pontiac</span><span>Toyota</span><span>Volkswagen</span><span>Volvo</span><span>Electric and gasoline cars</span></div>
+  <div class="cert rv"><div>ASE certified technicians</div><div>Smog check certified</div><div>Fleet work for local businesses</div></div>
+ </div>
+</section>
+<section class="sec volvo" id="volvo">
+ <div class="wrap">
+  <div class="pic rv"><span class="ex">Example photo, not their shop</span><img src="img/volvo.jpg" width="1600" height="1070" alt="A white Volvo 240 sedan parked on a street" loading="lazy" decoding="async"></div>
+  <div>
+   <p class="kick rv">Volvo owners</p>
+   <h2 class="rv">A Volvo master certified tech</h2>
+   <p class="rv">Years of dealership experience, so you get dealership quality maintenance and repairs at a sensible price. We can use OEM factory parts, or aftermarket parts we know and trust to save you money.</p>
+   <p class="rv">Our technicians don't work on commission, so they can take their time and do the job right. We work on all makes, but we truly love Volvos.</p>
+   <a class="btn btn-red rv" href="tel:+18188983292">Call for a Volvo estimate</a>
+  </div>
+ </div>
+</section>
+<section class="sec owners" id="owners">
+ <div class="wrap">
+  <p class="kick rv">Meet the owners</p>
+  <h2 class="rv">Father and son</h2>
+  <div class="ppl">
+   <article class="rv"><h3>Craig Lauricella</h3><p class="role">Opened the shop in 1979</p><p>Grew up in Granada Hills, went to Granada Hills High and Cal State Northridge, and has been part of this Valley for more than 50 years. Cars have always been in his blood. Over 40 years of fixing cars, and he still enjoys the challenge.</p></article>
+   <article class="rv"><h3>Matt Lauricella</h3><p class="role">ASE master certified</p><p>Grew up working summers in his dad's shop, then earned a scholarship to UTI (Universal Technical Institute) and graduated top of his class. After years at dealerships watching customers get sold repairs they didn't need, he came back to the family shop, where honesty comes first.</p></article>
+  </div>
+ </div>
+</section>
+<section class="sec money">
+ <div class="wrap">
+  <div class="box rv">
+   <div><p class="kick">Financing</p><h2 style="font-size:clamp(34px,5vw,48px)">AutoPass: 6 months interest free</h2><p style="margin:12px 0 0">A short application (10 to 15 questions) for expected maintenance or surprise repairs. Ask us how it works.</p></div>
+   <a class="btn btn-line" href="tel:+18188983292">Ask about financing</a>
+  </div>
+ </div>
+</section>
+<section class="sec find" id="find">
+ <div class="wrap">
+  <div>
+   <p class="kick rv">Find us</p>
+   <h2 class="rv">Two ways in</h2>
+   <ol class="steps rv">
+    <li><b>From Sepulveda Blvd:</b> just south of San Fernando Mission Blvd, across the street from Hamer Toyota. We share a parking lot with the Vista Paint store.</li>
+    <li><b>Back entrance:</b> off Stranwood Ave, a small back street.</li>
+   </ol>
+   <a class="btn btn-line rv" href="https://www.google.com/maps/search/?api=1&amp;query=Craig%27s%20Auto%20Repair%2011037%20Stranwood%20Ave%20Mission%20Hills%20CA%2091345" target="_blank" rel="noopener">Open in Google Maps</a>
+  </div>
+  <div class="contact rv">
+   <h3 style="font-size:32px;margin-bottom:14px">Craig's Auto Repair</h3>
+   <p>11037 Stranwood Ave<br>Mission Hills, CA 91345</p>
+   <p>Phone: <a href="tel:+18188983292">818-898-3292</a></p>
+   <p>Fax: 818-898-1753</p>
+   <p>Email: <a href="mailto:carinc3292@yahoo.com">carinc3292@yahoo.com</a></p>
+   <a class="btn btn-red big-call" href="tel:+18188983292">Call the shop</a>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <p class="notice">Free sample made for Craig's Auto Repair. Not their official website. Facts from their current site, craigsautomotiverepair.com.</p>
+  <p class="credits">Photo (example only): "1991 Volvo 240 GL sedan" by OSX, public domain, via Wikimedia Commons. Fonts: Big Shoulders Display and Inter, SIL Open Font License.</p>
+ </div>
+</footer>
+<div class="callbar ld-bar" aria-label="Call"><a class="c1" href="tel:+18188983292"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a><a class="c2" href="#find">Directions</a></div>
+<script>
+/* open now, worked out in Los Angeles time */
+(function(){var el=document.getElementById('now');if(!el)return;try{
+ var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};f.forEach(function(p){o[p.type]=p.value});
+ var d=o.weekday,m=(+o.hour%24)*60+(+o.minute),open=false;
+ if(['Mon','Tue','Wed','Thu','Fri'].indexOf(d)>-1)open=m>=450&&m<1050;else if(d==='Sat')open=m>=480&&m<780;
+ el.textContent=open?'Open now':'Closed now';el.className='now '+(open?'open':'closed');}catch(e){}})();
+</script>
+<script>
+(function(){
+  /* reveal on scroll, staggered by siblings; hand items back to their own hover timing after */
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  if(document.documentElement.classList.contains('js')){
+    var els=[].slice.call(document.querySelectorAll('.rv')),vh=innerHeight,groups=new Map();
+    els.forEach(function(el){var p=el.parentNode,n=groups.get(p)||0;el.style.setProperty('--d',Math.min(n*0.09,0.45)+'s');groups.set(p,n+1)});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){if(el.getBoundingClientRect().top<vh)el.classList.add('in');else io.observe(el)});
+    document.addEventListener('transitionend',function(e){var el=e.target;if(e.propertyName==='opacity'&&el.classList&&el.classList.contains('rv')&&el.classList.contains('in')){el.classList.remove('rv','in');el.style.removeProperty('--d')}});
+  }
+  /* link jumps glide on the same curve */
+  function ease(t){return 1-Math.pow(1-t,4)}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;if(!t)return;
+    e.preventDefault();
+    var y0=scrollY,y1=t.getBoundingClientRect().top+scrollY-(id==='top'?0:8),d=y1-y0;
+    var done=function(){if(id!=='top'){t.setAttribute('tabindex','-1');t.focus({preventScroll:true})}history.replaceState(null,'','#'+id)};
+    if(reduce.matches||Math.abs(d)<2){scrollTo(0,y1);done();return}
+    var t0=performance.now(),dur=Math.min(1100,Math.max(500,Math.abs(d)*0.45)),st=null;
+    function step(ts){if(st===null)st=ts;if((window.__wheelAt||0)>t0)return;var k=Math.min(1,(ts-st)/dur);scrollTo(0,y0+d*ease(k));if(k<1)requestAnimationFrame(step);else done()}
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+<script>
+/* phone call bar: only when no other call button is on screen */
+(function(){
+  var bar=document.querySelector('.callbar'),spots=document.querySelectorAll('.hero-cta,.big-call,#locations');
+  if(!bar||!('IntersectionObserver' in window))return;
+  var seen=new Set();
+  function cb(es){es.forEach(function(e){(e.isIntersecting&&(e.target.closest('.hero-cta')?e.intersectionRatio>0.95:true))?seen.add(e.target):seen.delete(e.target)});bar.classList.toggle('off',seen.size>0)}
+  var io=new IntersectionObserver(cb),io1=new IntersectionObserver(cb,{threshold:[0,1]});
+  [].forEach.call(spots,function(s){if(s.matches('.hero-cta'))s=s.querySelector('a')||s;(s.closest('.hero-cta')?io1:io).observe(s)});  /* first-screen buttons count only when fully on screen */
+})();
+</script>
+
+<script>
+/* smooth wheel v1: mouse-wheel scrolling glides to a stop (eased follow of a target).
+   Touchpads, touch, keys, scrollbar drag and links keep native scrolling.
+   Kept on with reduced motion: it only follows the user's own wheel (Windows 'Animation effects' off turns that flag on). */
+(function(){
+  var de=document.documentElement,target=0,cur=0,lastSet=-1,raf=0,lastT=0,padUntil=0;
+  function maxY(){return Math.max(0,de.scrollHeight-innerHeight)}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}target=cur=scrollY}
+  function innerScroller(el,dy){
+    for(;el&&el!==document.body&&el!==de;el=el.parentElement){
+      var s=getComputedStyle(el).overflowY;
+      if((s==='auto'||s==='scroll')&&el.scrollHeight>el.clientHeight+1){
+        if(dy>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>0)return true;
+      }
+    }
+    return false;
+  }
+  function frame(t){
+    var dt=Math.min(64,t-(lastT||t-16.7));lastT=t;
+    var k=1-Math.pow(1-0.12,dt/16.7);
+    cur+=(target-cur)*k;
+    if(Math.abs(target-cur)<0.5){cur=target;raf=0}
+    lastSet=Math.round(cur);scrollTo(0,cur);
+    if(raf)raf=requestAnimationFrame(frame);
+  }
+  addEventListener('wheel',function(e){
+    if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+    var dy=e.deltaY,dx=e.deltaX,now=performance.now();
+    if(e.deltaMode===0&&(dx!==0||(dy%1!==0&&Math.abs(dy)<50)))padUntil=now+400;   /* touchpad: fractional or 2-D deltas */
+    if(now<padUntil){stop();return}
+    if(!dy||Math.abs(dx)>Math.abs(dy))return;
+    if(e.deltaMode===1)dy*=40;else if(e.deltaMode===2)dy*=innerHeight;
+    if(innerScroller(e.target,dy))return;
+    if(!raf){cur=scrollY;target=scrollY}
+    var nt=Math.max(0,Math.min(maxY(),target+dy));
+    if(nt===target&&!raf)return;             /* already at the end: let the browser do nothing */
+    e.preventDefault();
+    window.__wheelAt=now;                      /* tells a running link-scroll to give way */
+    target=nt;
+    if(!raf){lastT=0;raf=requestAnimationFrame(frame)}
+  },{passive:false});
+  addEventListener('scroll',function(){
+    if(raf&&Math.abs(scrollY-lastSet)>2)stop();   /* something else moved the page */
+    if(!raf){target=cur=scrollY}
+  },{passive:true});
+  ['mousedown','touchstart','keydown'].forEach(function(n){addEventListener(n,function(){if(raf)stop()},{passive:true})});
+  addEventListener('resize',function(){target=Math.min(target,maxY())});
+})();
+</script>
+
+</body>
+</html>
